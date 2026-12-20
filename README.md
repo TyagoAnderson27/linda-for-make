@@ -21,3 +21,11 @@ Acabou uma cor, apague a opção. Para achar o código de uma cor nova, pesquise
 
 ## Link da avaliação
 Fica em `produtos.js`, em `avaliar`.
+
+## Pagamento e entrega
+Em `produtos.js`, dentro de `LOJA`:
+- `pagamentos`: as opções que a cliente vê.
+- `entregas`: taxa de cada bairro, como `{ 'Jangurussu': 5, 'Messejana': 8 }`. Vazio, aparece "a combinar".
+
+## Antes de publicar
+No `index.html`, colocar o endereço completo do site na linha do `og:image` (é a foto que aparece quando o link é compartilhado).

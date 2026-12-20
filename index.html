@@ -6,6 +6,10 @@
 <title>Linda for Make · Loja de maquiagem no Jangurussu · Tudo por R$ 10</title>
 <meta name="description" content="Maquiagem, skincare e acessórios no Jangurussu, em Fortaleza, tudo por R$ 10. Monte sua sacolinha online e receba em casa ou retire na loja.">
 <meta name="theme-color" content="#2e1239">
+<!-- AO PUBLICAR: trocar por endereço completo, https://.../imagem/compartilhar.jpg -->
+<meta property="og:image" content="imagem/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Linda for Make · Tudo por R$ 10 no Jangurussu">
@@ -74,19 +78,73 @@
 
 <div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
 
-<!-- CATEGORIAS -->
-<section id="categorias">
+<!-- CATÁLOGO -->
+<section id="catalogo">
   <div class="wrap">
-    <div class="centro reveal">
-      <span class="olho">Escolha por categoria</span>
-      <h2 class="tit">Tudo pra ficar <em>linda</em>, num lugar só</h2>
-      <p class="lead">Do corretivo ao body splash: toque numa categoria e veja os produtos.</p>
+    <div class="cat-topo reveal">
+      <div><span class="olho">Catálogo</span><h2 class="tit">Monte sua <em>sacolinha</em></h2></div>
+      <p class="lead" style="margin:0;max-width:380px">Escolha os produtos e envie o pedido pelo WhatsApp. A gente confirma rapidinho.</p>
     </div>
-    <div class="cats-g">
-      <button type="button" class="cat reveal" data-ir="Pele" style="transition-delay:0.00s"><img loading="lazy" src="imagem/produtos/primer-blur.jpg" alt=""><div><h3>Pele</h3><small>Corretivos e primer</small></div></button>
-      <button type="button" class="cat reveal" data-ir="Olhos" style="transition-delay:0.08s"><img loading="lazy" src="imagem/produtos/paleta-happy-shine.jpg" alt=""><div><h3>Olhos</h3><small>Paletas e henna</small></div></button>
-      <button type="button" class="cat reveal" data-ir="Lábios" style="transition-delay:0.16s"><img loading="lazy" src="imagem/produtos/batom-primavera.jpg" alt=""><div><h3>Lábios</h3><small>Batons de várias cores</small></div></button>
-      <button type="button" class="cat reveal" data-ir="Corpo" style="transition-delay:0.24s"><img loading="lazy" src="imagem/produtos/body-love.jpg" alt=""><div><h3>Corpo</h3><small>Hidratantes e body splash</small></div></button>
+    <div class="ferr">
+      <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar: batom, corretivo, henna…" aria-label="Buscar produto"></label>
+      <div class="filtros" role="group" aria-label="Categorias" id="filtros"></div>
+    </div>
+    <div class="grade" id="grade" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- COMO COMPRAR -->
+<section id="como" style="padding-top:20px">
+  <div class="wrap">
+    <div class="centro reveal"><span class="olho">Fácil assim</span><h2 class="tit">Comprar leva <em>1 minuto</em></h2></div>
+    <div class="passos">
+      <div class="passo reveal"><div class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><h3>Escolha os produtos</h3><p>Navegue pelas categorias e coloque o que quiser na sacolinha.</p></div>
+      <div class="passo reveal" style="transition-delay:.1s"><div class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z"/></svg></div><h3>Envie no WhatsApp</h3><p>O pedido vai prontinho, com itens e total. Sem precisar mandar print.</p></div>
+      <div class="passo reveal" style="transition-delay:.2s"><div class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Receba ou retire</h3><p>Escolha entrega em casa ou passe na loja pra buscar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇO ÚNICO -->
+<section class="preco-sec" id="preco">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="olho">Preço único</span>
+      <h2 class="tit">Aqui não tem conta difícil: <em>qualquer item</em></h2>
+      <div class="grande"><sup>R$</sup>10</div>
+      <p class="lead">Escolhe à vontade, multiplica por dez e pronto. Dá pra montar o kit completo sem susto no final.</p>
+      <div class="kits">
+        <div class="kit"><b>R$ 30</b><span>3 itens</span></div>
+        <div class="kit"><b>R$ 50</b><span>5 itens</span></div>
+        <div class="kit"><b>R$ 100</b><span>10 itens</span></div>
+      </div>
+    </div>
+    <div class="mosaico reveal" aria-hidden="true">
+      <img class="m1" loading="lazy" src="imagem/produtos/batom-star.jpg" alt="">
+      <img class="m2" loading="lazy" src="imagem/produtos/paleta-ruby-rose.jpg" alt="">
+      <img class="m3" loading="lazy" src="imagem/produtos/primer-blur.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="insta" id="insta">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="olho">No Instagram</span>
+      <h2 class="tit">Novidade toda <em>semana</em></h2>
+      <div class="perfil"><img src="imagem/logo.jpg" alt=""><div><b>@lindafor.make</b><span>Loja de Maquiagem · Jangurussu</span></div></div>
+      <div class="num" id="seg">2.217</div>
+      <p class="lead" style="margin-top:4px">seguidoras acompanhando novidades, lançamentos e feedbacks de clientes.</p>
+      <a class="nota-google" href="https://www.google.com/search?q=Linda+for+Make+R.+212+112+Jangurussu+Fortaleza+avalia%C3%A7%C3%B5es" target="_blank" rel="noopener"><i aria-hidden="true">★★★★★</i> 5,0 no Google · 28 avaliações de clientes</a>
+      <div class="ctas" style="margin-top:24px"><a class="btn roxo" href="https://www.instagram.com/lindafor.make/" target="_blank" rel="noopener">Seguir @lindafor.make</a></div>
+    </div>
+    <div class="feed reveal" aria-hidden="true">
+      <img class="alta" loading="lazy" src="imagem/produtos/hidratante-sublime.jpg" alt="">
+      <img loading="lazy" src="imagem/produtos/corretivo-pink21.jpg" alt="">
+      <img loading="lazy" src="imagem/produtos/batom-choco-fun.jpg" alt="">
+      <img loading="lazy" src="imagem/produtos/paleta-happy-shine.jpg" alt="">
+      <img loading="lazy" src="imagem/produtos/body-luxo.jpg" alt="">
     </div>
   </div>
 </section>
@@ -127,77 +185,6 @@
         <button type="button" class="btn lil" data-kit="primer-blur,corretivo-lua-neve,paleta-ruby-rose,paleta-happy-shine,batom-primavera">Pôr os 5 itens na sacolinha · R$&nbsp;50</button>
         <button type="button" class="btn vaz" data-ir="Todos">Ver tudo</button>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- PREÇO ÚNICO -->
-<section class="preco-sec" id="preco">
-  <div class="wrap">
-    <div class="reveal">
-      <span class="olho">Preço único</span>
-      <h2 class="tit">Aqui não tem conta difícil: <em>qualquer item</em></h2>
-      <div class="grande"><sup>R$</sup>10</div>
-      <p class="lead">Escolhe à vontade, multiplica por dez e pronto. Dá pra montar o kit completo sem susto no final.</p>
-      <div class="kits">
-        <div class="kit"><b>R$ 30</b><span>3 itens</span></div>
-        <div class="kit"><b>R$ 50</b><span>5 itens</span></div>
-        <div class="kit"><b>R$ 100</b><span>10 itens</span></div>
-      </div>
-    </div>
-    <div class="mosaico reveal" aria-hidden="true">
-      <img class="m1" loading="lazy" src="imagem/produtos/batom-star.jpg" alt="">
-      <img class="m2" loading="lazy" src="imagem/produtos/paleta-ruby-rose.jpg" alt="">
-      <img class="m3" loading="lazy" src="imagem/produtos/primer-blur.jpg" alt="">
-    </div>
-  </div>
-</section>
-
-<!-- CATÁLOGO -->
-<section id="catalogo">
-  <div class="wrap">
-    <div class="cat-topo reveal">
-      <div><span class="olho">Catálogo</span><h2 class="tit">Monte sua <em>sacolinha</em></h2></div>
-      <p class="lead" style="margin:0;max-width:380px">Escolha os produtos e envie o pedido pelo WhatsApp. A gente confirma rapidinho.</p>
-    </div>
-    <div class="ferr">
-      <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar: batom, corretivo, henna…" aria-label="Buscar produto"></label>
-      <div class="filtros" role="group" aria-label="Categorias" id="filtros"></div>
-    </div>
-    <div class="grade" id="grade" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- COMO COMPRAR -->
-<section id="como" style="padding-top:20px">
-  <div class="wrap">
-    <div class="centro reveal"><span class="olho">Fácil assim</span><h2 class="tit">Comprar leva <em>1 minuto</em></h2></div>
-    <div class="passos">
-      <div class="passo reveal"><div class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><h3>Escolha os produtos</h3><p>Navegue pelas categorias e coloque o que quiser na sacolinha.</p></div>
-      <div class="passo reveal" style="transition-delay:.1s"><div class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z"/></svg></div><h3>Envie no WhatsApp</h3><p>O pedido vai prontinho, com itens e total. Sem precisar mandar print.</p></div>
-      <div class="passo reveal" style="transition-delay:.2s"><div class="bola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Receba ou retire</h3><p>Escolha entrega em casa ou passe na loja pra buscar.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- INSTAGRAM -->
-<section class="insta" id="insta">
-  <div class="wrap">
-    <div class="reveal">
-      <span class="olho">No Instagram</span>
-      <h2 class="tit">Novidade toda <em>semana</em></h2>
-      <div class="perfil"><img src="imagem/logo.jpg" alt=""><div><b>@lindafor.make</b><span>Loja de Maquiagem · Jangurussu</span></div></div>
-      <div class="num" id="seg">2.217</div>
-      <p class="lead" style="margin-top:4px">seguidoras acompanhando novidades, lançamentos e feedbacks de clientes.</p>
-      <a class="nota-google" href="https://www.google.com/search?q=Linda+for+Make+R.+212+112+Jangurussu+Fortaleza+avalia%C3%A7%C3%B5es" target="_blank" rel="noopener"><i aria-hidden="true">★★★★★</i> 5,0 no Google · 28 avaliações de clientes</a>
-      <div class="ctas" style="margin-top:24px"><a class="btn roxo" href="https://www.instagram.com/lindafor.make/" target="_blank" rel="noopener">Seguir @lindafor.make</a></div>
-    </div>
-    <div class="feed reveal" aria-hidden="true">
-      <img class="alta" loading="lazy" src="imagem/produtos/hidratante-sublime.jpg" alt="">
-      <img loading="lazy" src="imagem/produtos/corretivo-pink21.jpg" alt="">
-      <img loading="lazy" src="imagem/produtos/batom-choco-fun.jpg" alt="">
-      <img loading="lazy" src="imagem/produtos/paleta-happy-shine.jpg" alt="">
-      <img loading="lazy" src="imagem/produtos/body-luxo.jpg" alt="">
     </div>
   </div>
 </section>
@@ -261,15 +248,20 @@
 <dialog id="sac" aria-labelledby="t-sac"><div class="sac">
   <div class="sac-topo"><h2 id="t-sac">Sua sacolinha</h2><button type="button" class="fechar" data-fecha aria-label="Fechar">×</button></div>
   <div id="itens"></div>
-  <div class="total"><span>Total</span><span id="tot">R$ 0</span></div>
   <label class="campo">Seu nome<input id="nome" autocomplete="name"></label>
   <div class="opc" role="radiogroup" aria-label="Como receber">
     <label><input type="radio" name="rec" value="Entrega" checked> Entrega</label>
     <label><input type="radio" name="rec" value="Retirar na loja"> Retirar na loja</label>
   </div>
+  <label class="campo" id="c-bairro" hidden>Bairro<select id="bairro"></select></label>
   <label class="campo" id="c-end">Endereço de entrega<input id="end" autocomplete="street-address"></label>
+  <div class="campo" id="c-pag"><span id="t-pag">Como vai pagar</span>
+    <div class="opc pag" role="radiogroup" aria-labelledby="t-pag" id="pagamentos"></div></div>
+  <label class="campo" id="c-troco" hidden>Troco para quanto? (se precisar)<input id="troco" inputmode="numeric" placeholder="Ex.: 50"></label>
+  <div class="somas"><div id="l-taxa"><span>Entrega</span><span id="taxa"></span></div>
+    <div class="total"><span>Total</span><span id="tot">R$ 0</span></div></div>
   <button type="button" class="btn zap" id="enviar" style="border-radius:16px;min-height:56px">Enviar pedido no WhatsApp</button>
-  <p class="nota">A taxa de entrega é combinada no WhatsApp.</p>
+  <p class="nota">O pagamento é feito direto com a loja, depois da confirmação.</p>
 </div></dialog>
 
 
@@ -281,8 +273,8 @@
     <button type="button" class="btn contorno" id="env-nao">Ainda não</button>
   </div>
   <div id="env-ok" hidden>
-    <h2>Pedido enviado!</h2>
-    <p>Agora é só esperar a loja confirmar pelo WhatsApp.</p>
+    <h2>Pedido <span id="env-num"></span> enviado!</h2>
+    <p>Agora é só esperar a loja confirmar pelo WhatsApp. Se precisar falar do pedido, diga esse número.</p>
     <button type="button" class="btn roxo" data-fecha>Voltar pra loja</button>
   </div>
 </div></dialog>

@@ -17,6 +17,10 @@
 const PRECO_UNICO = 10;
 
 const LOJA = {
+  // formas de pagamento que aparecem no pedido
+  pagamentos: ['Pix', 'Cartão', 'Dinheiro'],
+  // taxa de entrega por bairro. Ex.: { 'Jangurussu': 5, 'Messejana': 8 }. Vazio = "a combinar"
+  entregas: {},
   nome: 'Linda for Make',
   whatsapp: '558894740965',   // número que recebe os pedidos: 55 + DDD + número
   avaliar: 'https://www.google.com/search?q=Linda+for+Make+R.+212+112+Jangurussu+Fortaleza+avalia%C3%A7%C3%B5es'   // link da avaliação no Google
@@ -34,7 +38,7 @@ const PRODUTOS = [
   { id: 'paleta-such-a',       nome: 'Minipaleta Ruby Rose', cat: 'Olhos', foto: 'paleta-such-a.jpg', tipo: 'Modelo', cores: { 'Forever Pink': '#d77a98', 'Rich Peach': '#d8826e', 'Such a Bomb': '#75666d' } },
   { id: 'henna-makiaj',        nome: 'Henna para sobrancelhas Makiaj', cat: 'Olhos', foto: 'henna-makiaj.jpg', tipo: 'Cor', cores: { 'Castanho escuro': '#4a2c1d', 'Preto': '#1a1514' } },
 
-  { id: 'batom-primavera',     nome: 'Batom bala Primavera Mia Make', cat: 'Lábios', foto: 'batom-primavera.jpg', foco: '50% 70%' },
+  { id: 'batom-primavera',     nome: 'Batom bala Primavera Mia Make', cat: 'Lábios', foto: 'batom-primavera.jpg', foco: '50% 70%', tipo: 'Cor', cores: { '1ª da foto': '#cb222c', '2ª da foto': '#a63f45', '3ª da foto': '#b92139', '4ª da foto': '#d93b82', '5ª da foto': '#a31717', '6ª da foto': '#a2532c' } },
   { id: 'batom-star',          nome: 'Batom bastão Star Mahav', cat: 'Lábios', foto: 'batom-star.jpg', tipo: 'Cor', cores: { 'Spice': '#a84b45', 'Rosê': '#be6364', 'Outono': '#882d35' } },
   { id: 'batom-choco-fun',     nome: 'Batom Choco Fun Fenzza', cat: 'Lábios', foto: 'batom-choco-fun.jpg', tipo: 'Cor', cores: { 'Creme de avelã': '#b45c4a', 'Bombom de morango': '#cb5d6a', 'Alfajor': '#a54155', 'Chococino': '#d07971' } },
 

@@ -55,7 +55,7 @@ function barra(pulo) {
   const it = itens(), qt = it.reduce((s, x) => s + x.q, 0), total = it.reduce((s, x) => s + x.q * precoDe(x.p), 0);
   $('#barra').classList.toggle('on', qt > 0);
   document.body.classList.toggle('com-sacola', qt > 0);
-  $('#bq').textContent = qt; $('#bt').textContent = real(total); $('#tot').textContent = real(total);
+  $('#bq').textContent = qt; $('#bt').textContent = real(total); conta();
   if (pulo) { $('#bq').classList.remove('pula'); void $('#bq').offsetWidth; $('#bq').classList.add('pula'); }
   $('#itens').innerHTML = it.length ? it.map(x => `<div class="item"><img src="${foto(x.p)}" style="object-position:${x.p.foco || '50% 50%'}" alt="">
     <span class="t">${esc(x.p.nome)}<span>${x.cor ? `<i class="gota" style="--c:${esc(x.p.cores?.[x.cor] || '')}"></i>` : ''}${corTxt(x) ? esc(corTxt(x)) + ' · ' : ''}${real(x.q * precoDe(x.p))}</span></span>
@@ -131,12 +131,43 @@ $('#abrir').addEventListener('click', () => $('#sac').showModal());
 
 /* ---------- pedido no WhatsApp ---------- */
 const recebe = () => $('input[name=rec]:checked').value;
-$$('input[name=rec]').forEach(r => r.addEventListener('change', () => { $('#c-end').hidden = recebe() !== 'Entrega'; }));
+const paga = () => $('input[name=pag]:checked').value;
+const temBairros = Object.keys(LOJA.entregas).length > 0;
+$('#pagamentos').innerHTML = LOJA.pagamentos.map((f, i) => `<label><input type="radio" name="pag" value="${esc(f)}"${i ? '' : ' checked'}> ${esc(f)}</label>`).join('');
+$('#bairro').innerHTML = '<option value="">Escolha o bairro</option>' + Object.entries(LOJA.entregas).map(([b, v]) => `<option value="${esc(b)}">${esc(b)} · ${v ? real(v) : 'grátis'}</option>`).join('') + '<option>Outro bairro</option>';
+function taxa() {                                    // número = valor da entrega; null = a combinar
+  const b = $('#bairro').value;
+  return recebe() !== 'Entrega' ? 0 : temBairros && b in LOJA.entregas ? LOJA.entregas[b] : null;
+}
+function conta() {
+  const entrega = recebe() === 'Entrega', t = taxa();
+  $('#c-end').hidden = !entrega; $('#c-bairro').hidden = !entrega || !temBairros; $('#l-taxa').hidden = !entrega;
+  $('#c-troco').hidden = paga() !== 'Dinheiro';
+  $('#taxa').textContent = t === null ? 'a combinar' : t ? real(t) : 'grátis';
+  $('#tot').textContent = real(itens().reduce((s, x) => s + x.q * precoDe(x.p), 0) + (t || 0));
+}
+$('#sac').addEventListener('change', conta);
+/* número sorteado de 4 algarismos: vale até a cliente confirmar o envio, então reenviar não cria outro */
+let numero = '';
+try { numero = localStorage.getItem('linda.numero') || ''; } catch { /* sem armazenamento */ }
+function numeroPedido() {
+  if (!numero) {
+    numero = String(1000 + Math.floor(Math.random() * 9000));
+    try { localStorage.setItem('linda.numero', numero); } catch { /* sem armazenamento */ }
+  }
+  return numero;
+}
 function mensagem() {
-  const it = itens(), qt = it.reduce((s, x) => s + x.q, 0), total = it.reduce((s, x) => s + x.q * precoDe(x.p), 0);
-  const linhas = it.map(x => `• ${x.q}x ${x.p.nome}${corTxt(x) ? ` (${corTxt(x)})` : ''}: ${real(x.q * precoDe(x.p))}`);
-  return [`Oi, ${LOJA.nome}! Quero fazer um pedido:`, '', ...linhas, '', `Total: ${real(total)} (${qt} ${qt === 1 ? 'item' : 'itens'})`,
-    recebe() === 'Entrega' ? `Entrega: ${$('#end').value.trim()}` : recebe(), `Nome: ${$('#nome').value.trim()}`].join('\n');
+  const it = itens(), qt = it.reduce((s, x) => s + x.q, 0), soma = it.reduce((s, x) => s + x.q * precoDe(x.p), 0);
+  const entrega = recebe() === 'Entrega', t = taxa(), bairro = entrega && temBairros ? $('#bairro').value : '', troco = $('#troco').value.trim();
+  return [`Oi, ${LOJA.nome}! Quero fazer um pedido:`, '', `*Pedido ${numeroPedido()}*`,
+    ...it.map(x => `• ${x.q}x ${x.p.nome}${corTxt(x) ? ` (${corTxt(x)})` : ''}: ${real(x.q * precoDe(x.p))}`), '',
+    `Produtos: ${real(soma)} (${qt} ${qt === 1 ? 'item' : 'itens'})`,
+    entrega && `Taxa de entrega: ${t === null ? 'a combinar' : t ? real(t) : 'grátis'}`,
+    `*Total: ${real(soma + (t || 0))}${t === null ? ' + entrega' : ''}*`, '',
+    entrega ? `Entrega: ${$('#end').value.trim()}${bairro ? `, ${bairro}` : ''}` : recebe(),
+    `Pagamento: ${paga()}${paga() === 'Dinheiro' && troco ? ` (troco para ${troco})` : ''}`,
+    `Nome: ${$('#nome').value.trim()}`].filter(l => l !== false).join('\n');
 }
 function confere(input, msg) {
   const campo = input.closest('.campo'), ok = !!input.value.trim();
@@ -146,12 +177,14 @@ function confere(input, msg) {
   if (ok && av) av.remove();
   return ok;
 }
-['#nome', '#end'].forEach(id => $(id).addEventListener('input', e => { if (e.target.closest('.campo').classList.contains('erro')) confere(e.target, ''); }));
+['#nome', '#end', '#bairro'].forEach(id => $(id).addEventListener('input', e => { if (e.target.closest('.campo').classList.contains('erro')) confere(e.target, ''); }));
 $('#enviar').addEventListener('click', () => {
   if (!itens().length) return;
   const okNome = confere($('#nome'), 'Escreva seu nome pra loja saber quem pediu.');
   const okEnd = recebe() !== 'Entrega' || confere($('#end'), 'Escreva o endereço pra entrega (rua, número e ponto de referência).');
+  const okBairro = recebe() !== 'Entrega' || !temBairros || confere($('#bairro'), 'Escolha o bairro pra calcular a entrega.');
   if (!okNome) { $('#nome').focus(); return; }
+  if (!okBairro) { $('#bairro').focus(); return; }
   if (!okEnd) { $('#end').focus(); return; }
   const link = `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(mensagem())}`;
   marcaEnvio(true);
@@ -168,8 +201,9 @@ function perguntaEnvio() { $('#env-pergunta').hidden = false; $('#env-ok').hidde
 $('#enviou').addEventListener('close', () => marcaEnvio(false));
 $('#env-nao').addEventListener('click', () => { $('#enviou').close(); $('#sac').showModal(); });
 $('#env-sim').addEventListener('click', () => {
-  sac = {};
-  try { localStorage.removeItem(GUARDA); } catch { /* sem armazenamento */ }
+  $('#env-num').textContent = numeroPedido();
+  sac = {}; numero = '';
+  try { localStorage.removeItem(GUARDA); localStorage.removeItem('linda.numero'); } catch { /* sem armazenamento */ }
   marcaEnvio(false); barra(); grade();
   $('#env-pergunta').hidden = true; $('#env-ok').hidden = false;
 });
