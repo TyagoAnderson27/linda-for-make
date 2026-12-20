@@ -28,24 +28,13 @@ $('#parede').innerHTML = [0, 1, 2].map(n => {
 /* ---------- horário: seg a sex 9-12 e 15-19, sáb 9-13, dom fechado ---------- */
 const UTEIS = [[9, 12], [15, 19]];
 const H = {1: UTEIS, 2: UTEIS, 3: UTEIS, 4: UTEIS, 5: UTEIS, 6: [[9, 13]], 0: []};
-const DN = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
-const fmt = h => String(h).padStart(2, '0') + 'h';
 function status() {
   const d = new Date(), dia = d.getDay(), h = d.getHours() + d.getMinutes() / 60, el = $('#status');
-  const aberto = H[dia].find(([a, b]) => h >= a && h < b), depois = H[dia].find(([a]) => h < a);
-  let texto = '';
-  if (aberto) texto = `Aberto agora · até ${fmt(aberto[1])}`;
-  else if (depois) texto = `Fechado agora · abre às ${fmt(depois[0])}`;
-  else for (let i = 1; i <= 7 && !texto; i++) {
-    const n = (dia + i) % 7;
-    if (H[n].length) texto = `Fechado agora · abre ${i === 1 ? 'amanhã' : DN[n].toLowerCase()} às ${fmt(H[n][0][0])}`;
-  }
+  const aberto = H[dia].find(([a, b]) => h >= a && h < b);
   el.classList.toggle('fechado', !aberto);
-  el.lastElementChild.textContent = texto;
+  el.lastElementChild.textContent = aberto ? 'Aberto agora' : 'Fechado agora';
 }
 status(); setInterval(status, 60000);
-const hoje = new Date().getDay();
-$('#horas').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<tr class="${d === hoje ? 'hoje' : ''}"><td>${DN[d]}${d === hoje ? ' (hoje)' : ''}</td><td class="${H[d].length ? '' : 'fe'}">${H[d].length ? H[d].map(([a, b]) => fmt(a) + '–' + fmt(b)).join(' e ') : 'Fechado'}</td></tr>`).join('');
 
 /* ---------- sacolinha: guardada no aparelho, não some ao recarregar ---------- */
 const GUARDA = 'linda.sacolinha';

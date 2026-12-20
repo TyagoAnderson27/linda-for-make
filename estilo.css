@@ -251,33 +251,22 @@ dialog::backdrop{background:rgba(42,15,53,.6);backdrop-filter:blur(3px)}
 @media (max-width:860px){.avalia{padding-top:48px}.avalia-c{grid-template-columns:1fr;gap:26px;padding:38px 24px;text-align:center}.avalia-t{justify-items:center}}
 
 /* onde */
-.onde .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;max-width:980px}
-@media (max-width:860px){.onde .wrap{grid-template-columns:1fr}}
+.onde .wrap{display:grid;gap:20px;max-width:980px}
+.onde-b{text-align:center}
 .onde .centro{margin-bottom:20px}
 .lado{display:grid;gap:16px}
-.onde .card{padding:20px 22px;border-radius:22px}
-.mapa{position:relative;border-radius:28px;overflow:hidden;min-height:300px;border-radius:22px;box-shadow:0 10px 30px -22px rgba(42,15,53,.6);background:var(--lilas2);border:4px solid #fff}
+.mapa{position:relative;border-radius:28px;overflow:hidden;min-height:420px;border-radius:22px;box-shadow:0 10px 30px -22px rgba(42,15,53,.6);background:var(--lilas2);border:4px solid #fff}
 .mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.85) hue-rotate(-8deg)}
-@media (max-width:860px){.mapa{min-height:240px}}
+@media (max-width:860px){.mapa{min-height:320px}.onde-b .btn{width:100%}}
 .pin-card{position:absolute;right:10px;bottom:56px;max-width:260px;background:rgba(42,15,53,.92);color:#fff;border-radius:99px;padding:5px 12px;backdrop-filter:blur(6px);box-shadow:0 12px 30px -10px rgba(42,15,53,.7);animation:flutua2 5s ease-in-out infinite}
 .pin-card b{display:block;font-family:'Playfair Display',serif;font-size:15px}
 .pin-card span{font-size:12px;color:var(--lilas2)}
 .pin-card i{font-style:normal;color:#f6c453;letter-spacing:1px}
-.horas{margin-top:4px;font-size:15px}
-.onde .horas td{padding:8px 6px}
-.avaliar{width:100%;margin-top:16px}
 .nota-google{display:inline-block;margin-top:14px;font-weight:700;font-size:14px;color:var(--roxo);text-decoration:none;border-bottom:1px solid currentColor}
 .nota-google i{font-style:normal;color:#f6c453;letter-spacing:1px}
 .campo.erro input{border-color:#d43c5a;box-shadow:0 0 0 3px rgba(212,60,90,.15)}
 .aviso-campo{color:#c2304f;font-size:13px;font-weight:700;margin:4px 0 0}
 .card{background:#fff;border-radius:28px;padding:30px 26px;box-shadow:0 10px 30px -22px rgba(42,15,53,.6)}
-.horas{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
-.horas td{padding:12px 6px;border-bottom:1px solid var(--linha)}
-.horas td:last-child{text-align:right;font-weight:800}
-.horas tr.hoje td{background:var(--lavanda);color:var(--roxo)}
-.horas tr.hoje td:first-child{border-radius:12px 0 0 12px;font-weight:900}
-.horas tr.hoje td:last-child{border-radius:0 12px 12px 0}
-.horas .fe{color:var(--mut);font-weight:700}
 .endereco .olho{margin-bottom:4px}
 .end1{margin:0;font-weight:900;font-size:18px}
 .end2{margin:2px 0 0;color:var(--mut);font-size:14px}
