@@ -154,8 +154,29 @@ $('#enviar').addEventListener('click', () => {
   if (!okNome) { $('#nome').focus(); return; }
   if (!okEnd) { $('#end').focus(); return; }
   const link = `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(mensagem())}`;
+  marcaEnvio(true);
+  $('#sac').close();
+  perguntaEnvio();                                   // fica esperando a cliente voltar do WhatsApp
   if (!window.open(link, '_blank')) location.href = link;
 });
+
+/* ---------- voltou do WhatsApp: só esvazia se ela confirmar que enviou ---------- */
+function marcaEnvio(sim) {
+  try { if (sim) localStorage.setItem('linda.enviando', '1'); else localStorage.removeItem('linda.enviando'); } catch { /* sem armazenamento */ }
+}
+function perguntaEnvio() { $('#env-pergunta').hidden = false; $('#env-ok').hidden = true; if (!$('#enviou').open) $('#enviou').showModal(); }
+$('#enviou').addEventListener('close', () => marcaEnvio(false));
+$('#env-nao').addEventListener('click', () => { $('#enviou').close(); $('#sac').showModal(); });
+$('#env-sim').addEventListener('click', () => {
+  sac = {};
+  try { localStorage.removeItem(GUARDA); } catch { /* sem armazenamento */ }
+  marcaEnvio(false); barra(); grade();
+  $('#env-pergunta').hidden = true; $('#env-ok').hidden = false;
+});
+try {                                                // o celular recarregou a página enquanto ela estava no WhatsApp
+  if (localStorage.getItem('linda.enviando') && itens().length) setTimeout(perguntaEnvio, calmo ? 0 : TEMPO_ABERTURA);
+  else marcaEnvio(false);
+} catch { /* sem armazenamento */ }
 $$('[data-avaliar]').forEach(a => { a.href = LOJA.avaliar; });
 $$('[data-zap]').forEach(a => { a.href = `https://wa.me/${LOJA.whatsapp}`; });
 
