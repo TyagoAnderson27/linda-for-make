@@ -13,8 +13,9 @@ const CATS = ['Todos', ...new Set(PRODUTOS.map(p => p.cat))];
 let cat = 'Todos';
 
 /* ---------- tela de abertura: some logo, sem esperar vídeo, mapa e fotos ---------- */
+const TEMPO_ABERTURA = 2200;                        // milésimos de segundo: 2200 = 2,2 segundos
 const pre = $('#pre');
-setTimeout(() => { pre.classList.add('sai'); document.body.classList.remove('carregando'); setTimeout(() => pre.remove(), 700); }, calmo ? 0 : 900);
+setTimeout(() => { pre.classList.add('sai'); document.body.classList.remove('carregando'); setTimeout(() => pre.remove(), 700); }, calmo ? 0 : TEMPO_ABERTURA);
 
 /* ---------- enfeites ---------- */
 const F = ['Tudo por R$ 10', 'Corretivos', 'Paletas', 'Batons', 'Hidratantes', 'Body splash', 'Entrega ou retirada', 'Jangurussu · Fortaleza'];
