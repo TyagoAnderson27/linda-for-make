@@ -20,8 +20,9 @@ setTimeout(() => { pre.classList.add('sai'); document.body.classList.remove('car
 /* ---------- enfeites ---------- */
 const F = ['Tudo por R$ 10', 'Corretivos', 'Paletas', 'Batons', 'Hidratantes', 'Body splash', 'Entrega ou retirada', 'Jangurussu · Fortaleza'];
 $('#faixa').innerHTML = [...F, ...F, ...F, ...F].map(t => `<span>${t}</span>`).join('');
-/* parede da abertura: três colunas com as fotos dos produtos, repetidas para o movimento não ter emenda */
-$('#parede').innerHTML = [0, 1, 2].map(n => {
+/* parede da abertura: três colunas com as fotos dos produtos, repetidas para o movimento não ter emenda.
+   Com a parede escondida (abertura com vídeo), não monta nada: senão as fotos todas baixam à toa. */
+if (!$('#parede').hidden) $('#parede').innerHTML = [0, 1, 2].map(n => {
   const fotos = PRODUTOS.filter((p, i) => i % 3 === n).map(p => `<img src="${foto(p)}" data-zoom="${p.id}" alt="">`).join('');
   return `<div class="col">${fotos}${fotos}</div>`;
 }).join('');
@@ -218,11 +219,13 @@ grade(); barra();
 
 /* ---------- vídeo toca só quando aparece ---------- */
 const video = $('#tfVideo');
+if (video) {
 video.addEventListener('error', () => { video.hidden = true; });
 if (calmo) video.controls = true;
 else new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) video.play().catch(() => { video.controls = true; }); else video.pause();
 }), {threshold: .25}).observe(video);
+}
 
 /* ---------- aparecer ao rolar ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: .12, rootMargin: '0px 0px -40px'});

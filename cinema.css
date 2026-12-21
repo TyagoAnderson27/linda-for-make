@@ -1,0 +1,38 @@
+/* Abertura cinematográfica: vídeo escuro, luz rosa, grão de filme e texto que surge da sombra. */
+.hero.cinema{background:#0d0512}
+.cine{position:absolute;z-index:-1;inset:0 0 0 auto;width:62%;overflow:hidden;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+.cine video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;
+  filter:brightness(.5) contrast(1.15) saturate(1.25);transform:scale(1.18);animation:aproxima 18s ease-out both}
+/* luz de estúdio rosa entrando pelo lado, respirando devagar */
+.cine .luz{position:absolute;inset:-20%;background:radial-gradient(38% 45% at 78% 35%,rgba(216,30,91,.55),transparent 70%);mix-blend-mode:screen;animation:luz 9s ease-in-out infinite alternate}
+.cine .l2{background:radial-gradient(30% 40% at 30% 80%,rgba(123,63,166,.6),transparent 70%);animation-duration:13s;animation-direction:alternate-reverse}
+.cine .grao{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay}
+.cinema::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 60% 40%,transparent 55%,rgba(0,0,0,.65)),linear-gradient(transparent 75%,#0d0512)}
+.cine-ia{position:absolute;right:18px;top:14px;font-size:11px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:4px 10px;border-radius:99px}
+/* texto surgindo da sombra, palavra por palavra */
+.cinema .h-a span{display:inline-block;animation:surge 1s cubic-bezier(.2,.7,.2,1) both}
+.cinema .h-a span+span{animation-delay:.18s}
+.cinema .sub,.cinema .ctas,.cinema .chips{animation:surge 1s cubic-bezier(.2,.7,.2,1) both}
+.cinema .sub{animation-delay:1.3s}.cinema .ctas{animation-delay:1.5s}.cinema .chips{animation-delay:1.7s}
+.cinema .h-b b{text-shadow:0 0 40px rgba(216,30,91,.55)}
+.carregando .cinema *,.carregando .cine video{animation-play-state:paused}
+@keyframes surge{from{opacity:0;transform:translateY(26px);filter:blur(10px)}}
+@keyframes aproxima{to{transform:scale(1.02)}}
+@keyframes luz{to{transform:translate(-6%,5%) scale(1.1);opacity:.7}}
+@media (max-width:720px){
+  .cine{inset:0 0 auto 0;width:100%;height:68%;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+  .cine video{object-position:50% 22%}
+  .cine-ia{top:10px;right:10px}
+  .hero.cinema .wrap{padding-top:min(40svh,330px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .cine video,.cine .luz,.cinema .h-a span,.cinema .sub,.cinema .ctas,.cinema .chips{animation:none}
+}
+
+/* "Make em 3 passos" sem repetir o vídeo da abertura: os passos lado a lado */
+.tf-video.sem-video{grid-template-columns:1fr;max-width:1100px}
+.sem-video .tf-passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sem-video .tf-passos .ctas{grid-column:1/-1;justify-content:center}
+@media (max-width:860px){.sem-video .tf-passos{grid-template-columns:1fr}}

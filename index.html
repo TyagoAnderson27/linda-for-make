@@ -6,14 +6,24 @@
 <title>Linda for Make · Loja de maquiagem no Jangurussu · Tudo por R$ 10</title>
 <meta name="description" content="Maquiagem, skincare e acessórios no Jangurussu, em Fortaleza, tudo por R$ 10. Monte sua sacolinha online e receba em casa ou retire na loja.">
 <meta name="theme-color" content="#2e1239">
-<!-- AO PUBLICAR: trocar por endereço completo, https://.../imagem/compartilhar.jpg -->
-<meta property="og:image" content="imagem/compartilhar.jpg">
+<link rel="canonical" href="https://tyagoanderson27.github.io/linda-for-make/">
+<!-- prévia do link no WhatsApp, Instagram e Facebook: o endereço precisa ser completo -->
+<meta property="og:url" content="https://tyagoanderson27.github.io/linda-for-make/">
+<meta property="og:site_name" content="Linda for Make">
+<meta property="og:image" content="https://tyagoanderson27.github.io/linda-for-make/imagem/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://tyagoanderson27.github.io/linda-for-make/imagem/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Linda for Make: maquiagem, skincare e acessórios, tudo por R$ 10">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Linda for Make · Tudo por R$ 10 no Jangurussu">
 <meta property="og:description" content="Maquiagem, skincare e acessórios, tudo por R$ 10. Monte sua sacolinha e peça pelo WhatsApp.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Linda for Make · Tudo por R$ 10 no Jangurussu">
+<meta name="twitter:description" content="Maquiagem, skincare e acessórios, tudo por R$ 10. Monte sua sacolinha e peça pelo WhatsApp.">
+<meta name="twitter:image" content="https://tyagoanderson27.github.io/linda-for-make/imagem/compartilhar.jpg">
 <script>document.documentElement.classList.add("js");setTimeout(()=>document.querySelectorAll(".reveal").forEach(e=>e.classList.add("on")),4000)</script>
 <link rel="icon" href="imagem/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +39,7 @@
 {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:00"}]}
 </script>
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="cinema.css">
 </head>
 <body class="carregando">
 <div id="pre" role="status" aria-label="Carregando Linda for Make">
@@ -53,11 +64,16 @@
 
 <main>
 <!-- HERO -->
-<section class="hero" id="inicio">
-  <div class="parede" id="parede" aria-hidden="true"></div>
+<section class="hero cinema" id="inicio">
+  <div class="parede" id="parede" hidden></div>
+  <div class="cine" aria-hidden="true">
+    <video id="cineVideo" src="imagem/modelo-se-maquiando.mp4" poster="imagem/modelo-capa.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <i class="luz"></i><i class="luz l2"></i><i class="grao"></i>
+  </div>
+  <span class="cine-ia">Vídeo gerado por IA</span>
   <div class="wrap"><div class="hero-txt">
     <span class="status" id="status"><i></i><span>Carregando horário…</span></span>
-    <h1><span class="h-a">Tudo por</span> <span class="h-b">
+    <h1><span class="h-a"><span>Tudo</span> <span>por</span></span> <span class="h-b">
       <svg class="batom" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
         <path class="t1" pathLength="1" d="M52 84 C190 44 390 40 540 62 C420 78 190 104 70 138 C230 108 420 104 552 122 C410 140 210 160 96 188 C250 176 400 172 512 178"/>
         <path class="t2" pathLength="1" d="M70 70 C220 40 400 40 520 54"/>
@@ -152,16 +168,11 @@
 <!-- MAKE EM VÍDEO -->
 <section class="transf" id="transformacao">
   <div class="wrap centro reveal">
-    <span class="olho">Make em 3 passos</span>
+    <span class="olho">A make do vídeo, em 3 passos</span>
     <h2 class="tit">Do natural ao <em>arrasador</em></h2>
     <p class="lead">Pele, olhos e boca, só com produtos da loja. Cada item por R$&nbsp;10.</p>
   </div>
-  <div class="wrap tf-video">
-    <figure class="tf-tela reveal">
-      <!-- Vídeo da modelo se maquiando. Para usar um vídeo da dona, troque o arquivo em src (formato em pé, .mp4). -->
-      <video id="tfVideo" src="imagem/modelo-se-maquiando.mp4" poster="imagem/modelo-capa.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo: modelo passa base, rímel e batom diante do espelho"></video>
-      <figcaption class="tf-ilus">Vídeo gerado por IA</figcaption>
-    </figure>
+  <div class="wrap tf-video sem-video">
     <div class="tf-passos">
       <article class="tf-card reveal">
         <span class="tf-num">Passo 1 · Pele</span>
@@ -230,7 +241,7 @@
   <p><a class="av-rodape" data-avaliar href="https://www.google.com/search?q=Linda+for+Make+R.+212+112+Jangurussu+Fortaleza+avalia%C3%A7%C3%B5es" target="_blank" rel="noopener">★ Avalie sua experiência</a></p>
   <p>R. 212, 112 · Jangurussu · Fortaleza, CE · <a href="https://www.instagram.com/lindafor.make/" target="_blank" rel="noopener">@lindafor.make</a></p>
   <a class="credito" href="https://tyagoanderson27.github.io/portfolio/solucoes/" target="_blank" rel="noopener">
-    <small>Site feito por</small>
+    <small>Experiência desenvolvida por</small>
     <img src="imagem/logo-tiago.jpg" alt="Tiago Ferreira · Soluções em Tecnologia" width="200" height="145">
   </a>
 </footer>
@@ -281,5 +292,6 @@
 
 <script src="produtos.js"></script>
 <script src="loja.js"></script>
+<script src="cinema.js"></script>
 </body>
 </html>
